@@ -1,0 +1,218 @@
+/* ===== Évolution dans le temps ===== */
+.evolution {
+  padding: clamp(2.5rem, 7vh, 5rem) var(--marge) 0
+}
+
+.evolution>p {
+  max-width: 60ch;
+  margin-top: .5rem
+}
+
+.courbes {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  margin-top: 1.5rem
+}
+
+.courbe {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 20.5rem) minmax(0, 34rem) minmax(0, 1fr);
+  grid-template-areas: "nom nom nom" "photo graphe texte";
+  gap: .75rem 2.5rem;
+  padding: 1.25rem 2rem 2.5rem;
+  color: var(--creme)
+}
+
+.courbe::before,
+.courbe-nom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: .5rem;
+  filter: url(#dechire)
+}
+
+.courbe::before {
+  background: var(--vert)
+}
+
+.courbe-nom {
+  grid-area: nom;
+  justify-self: start;
+  position: relative;
+  isolation: isolate;
+  padding: .1rem 2rem .35rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.3
+}
+
+.courbe-nom::before {
+  background: var(--brun);
+  border-radius: .4rem
+}
+
+.courbe-photo {
+  grid-area: photo;
+  height: auto;
+  aspect-ratio: 331 / 229
+}
+
+.courbe-texte {
+  grid-area: texte;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.45
+}
+
+.graphe {
+  grid-area: graphe;
+  position: relative;
+  align-self: start;
+  aspect-ratio: 547 / 255
+}
+
+.graphe svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: crosshair
+}
+
+.graphe .cadre,
+.graphe .col {
+  fill: none;
+  stroke: #6B1D14;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke
+}
+
+.graphe .ligne {
+  fill: none;
+  stroke: var(--creme);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke
+}
+
+.graphe .repere {
+  stroke: var(--creme);
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke
+}
+
+.graphe .repere,
+.graphe .point {
+  opacity: 0
+}
+
+.graphe .point {
+  fill: var(--creme)
+}
+
+.graphe .actif {
+  opacity: 1
+}
+
+.graphe-bulle {
+  position: absolute;
+  z-index: 1;
+  padding: .3rem .7rem;
+  border-radius: .4rem;
+  background: var(--brun);
+  color: var(--creme);
+  font-size: .8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -140%)
+}
+
+@media (max-width:68.75rem) {
+  .courbe {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "nom nom" "photo texte" "graphe graphe";
+    column-gap: 1.5rem
+  }
+}
+
+@media (max-width:40rem) {
+  .courbe {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nom" "photo" "graphe" "texte";
+    padding: 1rem 1rem 1.75rem
+  }
+}
+
+/* ===== Ajouts : espèces menacées + bouton « Voir plus » ===== */
+.courbe-texte i {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: .875em
+}
+
+.graphe .repere-fixe {
+  stroke: var(--creme);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke
+}
+
+.graphe .point-fixe {
+  fill: var(--rouge);
+  stroke: var(--creme);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke
+}
+
+.courbe-nom:focus-visible {
+  outline-color: var(--creme)
+}
+
+.evolution .plus {
+  margin-top: 1.5rem;
+  text-align: center
+}
+
+.graphe { aspect-ratio: auto }
+
+.graphe-cadre {
+  position: relative;
+  aspect-ratio: 547 / 255
+}
+
+.graphe { aspect-ratio: auto }
+
+.graphe-cadre {
+  position: relative;
+  aspect-ratio: 547 / 255
+}
+
+.graphe-axes {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin-top: .4rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  text-align: left;
+  justify-content: space-between;
+}
+
+.graphe-y {
+  margin-top: .4rem;
+  margin-bottom: .4rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.graphe-y::before {
+  content: "\2191\00a0";
+  content: "\2191\00a0" / ""
+}

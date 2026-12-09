@@ -135,6 +135,14 @@ window.addEventListener("load", function(){
       blocStatut.append(echelle, el("p", "note", e.verifie ? "Statut vérifié." : "Statut en cours de vérification."));
       droite.append(blocStatut);
 
+      const voir = el("button", "bouton", "Voir sur la carte");
+      voir.type = "button";
+      voir.addEventListener("click", () => {
+        fiche.close();
+        if (window.voirSurCarte) window.voirSurCarte(e.latin);
+      });
+      droite.append(voir);
+
       corps.append(droite);
       fiche.replaceChildren(fermer, corps);
       fiche.showModal();
