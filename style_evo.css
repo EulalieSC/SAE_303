@@ -216,3 +216,34 @@
   content: "\2191\00a0";
   content: "\2191\00a0" / ""
 }
+
+/* ===== Page « Toutes les espèces » (especes.html) ===== */
+a.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none
+}
+
+.evolution-page h1 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.15
+}
+
+.evolution-page .retour { margin-bottom: 1rem }
+
+.evolution-page .retour a {
+  font-size: .875rem;
+  font-weight: 700
+}
+
+.evolution-page #evolution-total {
+  margin-top: .5rem;
+  font-weight: 700
+}
+
+.evolution-page { padding-bottom: 1rem }
+
+/* Le bouton est centré sur toute la largeur, pas sur 60ch */
+.evolution .plus { max-width: none }
