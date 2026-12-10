@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolution des espèces</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_evo.css">
+</head>
+
+<body>
+    <header class="tete">
+        <nav class="barre" aria-label="Menu principal">
+            <svg class="fond-barre" aria-hidden="true" focusable="false">
+                <filter id="rugueux" x="-5%" y="-20%" width="110%" height="140%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" />
+                    <feDisplacementMap in="SourceGraphic" scale="5" />
+                </filter>
+                <rect x="3" y="3" rx="22" filter="url(#rugueux)" />
+            </svg>
+            <a class="logo" href="#haut">maMMIfère<span class="masque">, retour en haut de page</span></a>
+            <ul>
+                <li><a href="#disques-titre">Disques</a></li>
+                <li><a href="#evolution">Menacées</a></li>
+                <li><a href="#carte">Carte</a></li>
+                <li><a href="#especes">Espèces</a></li>
+                <li><a href="#donnees">Données</a></li>
+                <li><a href="#sources">Sources</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="contenu" tabindex="-1">
+        <section class="evolution evolution-page" aria-labelledby="evolution-titre">
+            <p class="retour"><a href="index.html#evolution">← Retour aux espèces les plus menacées</a></p>
+            <h1 id="evolution-titre">Toutes les espèces</h1>
+            <p>Chaque courbe additionne les relevés de tous les pays pour une espèce : survolez ou touchez-la pour lire
+                l'effectif d'une année.</p>
+            <p id="evolution-total" role="status"></p>
+            <ul class="courbes" id="courbes" data-toutes></ul>
+            <p class="plus"><a href="index.html#evolution" class="bouton">Retour à l'accueil</a></p>
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                <filter id="dechire" x="-2%" y="-5%" width="104%" height="110%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="bruit" />
+                    <feDisplacementMap in="SourceGraphic" in2="bruit" scale="9" xChannelSelector="R"
+                        yChannelSelector="G" />
+                </filter>
+            </svg>
+        </section>
+    </main>
+
+    <footer id="sources">
+        <h2>Sources</h2>
+        <p>Statuts : <a href="https://www.iucnredlist.org/fr">Liste rouge de l'UICN (site externe)</a>. Certains statuts
+            restent en cours de vérification.</p>
+        <p><a href="#haut">Revenir en haut de page</a></p>
+    </footer>
+
+    <script src="donnees-secours.js"></script>
+    <script src="donnees-evolution.js"></script>
+    <script src="commun.js"></script>
+    <script src="evolution.js"></script>
+</body>
+
+</html>

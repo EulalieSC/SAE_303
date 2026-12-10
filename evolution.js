@@ -1,12 +1,15 @@
 // Espèces les plus menacées, à partir des vraies données (donnees.csv / donnees-secours.js).
-// Réutilise lireCSV, preparer, population, latin, UICN et CSV_URL de script.js (à charger avant).
+// Réutilise lireCSV, preparer, population, latin, UICN et CSV_URL de commun.js (à charger avant).
+// Deux usages :
+//  - index.html : <ul id="courbes"> + lien #voir-plus → on n'affiche que les premières espèces, le lien mène à especes.html ;
+//  - especes.html : <ul id="courbes" data-toutes> → on affiche la liste complète.
 (function () {
   var liste = document.getElementById("courbes");
-  var bouton = document.getElementById("voir-plus");
-  if (!liste || !bouton) return;
+  if (!liste) return;
+  var bouton = document.getElementById("voir-plus");   // absent sur especes.html
+  var TOUTES = liste.hasAttribute("data-toutes");
 
-  var PREMIERES = 3;   // cartes affichées au départ
-  var SUIVANTES = 6;   // cartes ajoutées à chaque clic sur « Voir plus »
+  var PREMIERES = 3;   // cartes affichées sur la page d'accueil
   var ORDRE = ["CR", "EN", "VU", "NT", "LC", "DD", "NE"];
   // true : une espèce sans série réelle reçoit une courbe ILLUSTRATIVE (propre à l'espèce, mais inventée,
   // et signalée comme telle sur la carte). false : elle reçoit la courbe de position parmi les espèces.
@@ -88,8 +91,6 @@
         a.nom.localeCompare(b.nom, "fr");
     });
 
-    var affichees = 0;
-
     function carte(e, num) {
       var idx = rang.indexOf(e);
       var statut = (UICN[e.uicn] || e.uicn) + " (" + e.uicn + ")";
@@ -113,7 +114,7 @@
           return an + " : ≈ " + population(v) + " (illustratif)";
         }
         return propre ? serie[k][0] + " : " + population(serie[k][1])
-                      : rang[k].nom + " : " + population(rang[k].population);
+          : rang[k].nom + " : " + population(rang[k].population);
       }
 
       var li = el("li");
@@ -140,11 +141,11 @@
       svg.setAttribute("role", "img");
       svg.setAttribute("aria-label", propre
         ? "Évolution de la population de " + e.nom + " de " + serie[0][0] + " à " + serie[serie.length - 1][0] +
-          " : de " + population(serie[0][1]) + " à " + population(serie[serie.length - 1][1]) + "."
+        " : de " + population(serie[0][1]) + " à " + population(serie[serie.length - 1][1]) + "."
         : illustratif ? "Courbe illustrative de " + e.nom + " : l'évolution réelle n'est pas disponible dans le jeu de données."
-        : "Courbe de la population de toutes les espèces recensées, de la moins nombreuse à la plus nombreuse. " +
+          : "Courbe de la population de toutes les espèces recensées, de la moins nombreuse à la plus nombreuse. " +
           (e.connue ? e.nom + " : " + population(e.population) + ", moins nombreuse que " + pct + " % des espèces."
-                    : "La population de " + e.nom + " n'est pas renseignée."));
+            : "La population de " + e.nom + " n'est pas renseignée."));
 
       var s = '<rect class="cadre" width="' + W + '" height="' + H + '"/>';
       for (var i = 1; i < COLONNES - 1; i++) {
@@ -196,7 +197,7 @@
         document.createTextNode(propre
           ? "Évolution de " + serie[0][0] + " à " + serie[serie.length - 1][0] + " : de " + population(serie[0][1]) + " à " + population(serie[serie.length - 1][1]) + ". "
           : (e.connue ? "Moins nombreuse que " + pct + " % des espèces recensées. " : "") +
-            (illustratif ? "Courbe illustrative : l'évolution réelle n'est pas disponible. " : "Évolution dans le temps : données non disponibles. ")),
+          (illustratif ? "Courbe illustrative : l'évolution réelle n'est pas disponible. " : "Évolution dans le temps : données non disponibles. ")),
         document.createTextNode(e.verifie ? "" : "Statut en cours de vérification."));
 
       art.append(titre, photo, graphe, texte);
@@ -204,23 +205,18 @@
       return li;
     }
 
-    function afficherSuivantes(nb) {
-      var debut = affichees;
-      especes.slice(affichees, affichees + nb).forEach(function (e, i) {
-        liste.append(carte(e, debut + i));
-      });
-      affichees = Math.min(especes.length, affichees + nb);
-      var reste = especes.length - affichees;
-      if (!reste) bouton.hidden = true;
-      else bouton.textContent = "Voir plus (" + reste + " autre" + (reste > 1 ? "s" : "") + " espèce" + (reste > 1 ? "s" : "") + ")";
-      return debut;
+    if (TOUTES) {
+      // Page « toutes les espèces » : liste complète, de la plus à la moins menacée
+      especes.forEach(function (e, i) { liste.append(carte(e, i)); });
+      var total = document.getElementById("evolution-total");
+      if (total) total.textContent = especes.length + " espèces, de la plus menacée à la moins menacée.";
+      return;
     }
 
-    afficherSuivantes(PREMIERES);
-    bouton.addEventListener("click", function () {
-      var debut = afficherSuivantes(SUIVANTES);
-      var premiere = document.getElementById("cn" + debut);   // le clavier suit les nouvelles cartes
-      if (premiere) premiere.focus();
-    });
+    // Page d'accueil : seulement les premières, puis un lien vers la page complète
+    especes.slice(0, PREMIERES).forEach(function (e, i) { liste.append(carte(e, i)); });
+    var reste = especes.length - PREMIERES;
+    if (bouton && reste > 0) bouton.textContent = "Voir plus (" + reste + " autre" + (reste > 1 ? "s" : "") + " espèce" + (reste > 1 ? "s" : "") + ")";
+    else if (bouton) bouton.hidden = true;
   });
 })();
