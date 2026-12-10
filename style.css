@@ -560,10 +560,13 @@ dialog.fiche::backdrop {
 /* Carte des aires */
 .carte-mise {
   display: grid;
-  grid-template-columns: minmax(14rem, 19rem) 1fr;
+  grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr);
   gap: 1.5rem;
-  margin-top: 1rem;
-  align-items: start
+  /* largeur = liste + carte, pour que l'ensemble soit centré dans la page */
+  max-width: calc(19rem + 1.5rem + (100vh - 11rem) * 1.078);
+  max-width: calc(19rem + 1.5rem + (100svh - 11rem) * 1.078);
+  margin: 1rem auto 0;
+  align-items: center
 }
 
 .carte-choix .bouton {
@@ -657,6 +660,7 @@ dialog.fiche::backdrop {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-content: center;
   gap: .25rem 1rem;
   min-height: 3rem;
   margin-bottom: .75rem
@@ -683,6 +687,7 @@ dialog.fiche::backdrop {
   width: min(100%, calc((100vh - 11rem) * 1.078));
   width: min(100%, calc((100svh - 11rem) * 1.078));
   min-width: 18rem;
+  margin-inline: auto;
   height: auto;
   border-radius: 1.4rem;
   overflow: hidden
@@ -738,14 +743,16 @@ dialog.fiche::backdrop {
 #carte-note {
   display: grid;
   gap: .25rem;
-  margin-top: .75rem;
+  margin: .75rem auto 0;
   font-size: .875rem;
-  max-width: 60ch
+  max-width: 60ch;
+  text-align: center
 }
 
 @media (max-width:48rem) {
   .carte-mise {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
+    max-width: none
   }
 
   #carte-liste {
