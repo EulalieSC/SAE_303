@@ -65,9 +65,10 @@
 
     <section class="evolution" id="evolution" aria-labelledby="evolution-titre">
       <h2 id="evolution-titre">Les espèces les plus menacées</h2>
-      <p>De la plus menacée à la moins menacée. Chaque courbe additionne les relevés de tous les pays pour une espèce : survolez ou touchez-la pour lire l'effectif d'une année.</p>
-      <ul class="courbes" id="courbes"></ul>
-      <p class="plus"><a href="especes.html" id="voir-plus" class="bouton">Voir plus</a></p>
+      <p>Les espèces les plus menacées, de la plus à la moins menacée. Chaque courbe additionne les relevés de tous les
+        pays : survolez ou touchez-la pour lire l'effectif d'une année. L'évolution de chaque espèce se retrouve aussi
+        dans sa fiche, dans la section « Les espèces ».</p>
+      <ul class="courbes" id="courbes" data-max="6"></ul>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <filter id="dechire" x="-2%" y="-5%" width="104%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="bruit" />
@@ -87,7 +88,8 @@
 
     <section class="carte-aire-section" id="carte" aria-labelledby="carte-titre">
       <h2 id="carte-titre">Où vivent-elles ?</h2>
-      <p>Choisissez une espèce : sa zone de présence apparaît sur la carte. Les zones sont simplifiées et données à titre indicatif.</p>
+      <p>Choisissez une espèce : sa zone de présence apparaît sur la carte. Les zones sont simplifiées et données à
+        titre indicatif.</p>
       <div class="carte-mise">
         <div class="carte-choix">
           <label for="carte-recherche">Rechercher une espèce (nom commun ou latin)</label>
@@ -138,6 +140,7 @@
   <script src="donnees-secours.js"></script>
   <script src="donnees-evolution.js"></script>
   <script src="commun.js"></script>
+  <script src="graphique.js"></script>
   <script src="script.js"></script>
   <script src="cartes.js"></script>
   <script src="aires.js"></script>

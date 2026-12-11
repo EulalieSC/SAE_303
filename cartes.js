@@ -118,6 +118,13 @@ window.addEventListener("load", function(){
       blocPop.append(points, el("p", "note", "Les points situent l'espèce par rapport aux autres, sur une échelle logarithmique (la même que la taille des disques)."));
       droite.append(blocPop);
 
+      const graphe = window.graphiqueEvolution && graphiqueEvolution(e.latin, e.nom);
+      if (graphe){
+        const blocEvo = el("div", "bloc");
+        blocEvo.append(el("h3", "", "Évolution de la population"), graphe);
+        droite.append(blocEvo);
+      }
+
       if (e.faits.length){
         const liste = el("div", "bloc faits");
         for (const [titre, texte] of e.faits){

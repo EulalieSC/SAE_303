@@ -1,4 +1,4 @@
-/* ===== Évolution dans le temps ===== */
+/* ===== Section « Les espèces les plus menacées » : cartes en colonne ===== */
 .evolution {
   padding: clamp(2.5rem, 7vh, 5rem) var(--marge) 0
 }
@@ -10,20 +10,23 @@
 
 .courbes {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   list-style: none;
   margin-top: 1.5rem
 }
 
+/* Carte verte + étiquette brune aux bords déchirés (filtre #dechire dans index.html) */
 .courbe {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 20.5rem) minmax(0, 34rem) minmax(0, 1fr);
-  grid-template-areas: "nom nom nom" "photo graphe texte";
-  gap: .75rem 2.5rem;
-  padding: 1.25rem 2rem 2.5rem;
-  color: var(--creme)
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  height: 100%;
+  padding: 1.25rem 1.5rem 2rem;
+  color: var(--creme);
+  font-weight: 500
 }
 
 .courbe::before,
@@ -33,22 +36,8 @@
   inset: 0;
   z-index: -1;
   border-radius: .5rem;
+  background: var(--vert);
   filter: url(#dechire)
-}
-
-.courbe::before {
-  background: var(--vert)
-}
-
-.courbe-nom {
-  grid-area: nom;
-  justify-self: start;
-  position: relative;
-  isolation: isolate;
-  padding: .1rem 2rem .35rem;
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-  font-weight: 500;
-  line-height: 1.3
 }
 
 .courbe-nom::before {
@@ -56,23 +45,46 @@
   border-radius: .4rem
 }
 
+.courbe-nom {
+  align-self: flex-start;
+  position: relative;
+  isolation: isolate;
+  padding: .1rem 2rem .35rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.3
+}
+
 .courbe-photo {
-  grid-area: photo;
   height: auto;
   aspect-ratio: 331 / 229
 }
 
 .courbe-texte {
-  grid-area: texte;
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  font-weight: 500;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
   line-height: 1.45
 }
 
+.courbe-texte i {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: .875em
+}
+
+/* ===== Graphique (cartes vertes et fiche popup) ===== */
 .graphe {
-  grid-area: graphe;
+  --courbe: var(--creme);
+  --grille: #6B1D14
+}
+
+.fiche .graphe {
+  --courbe: var(--brun);
+  --grille: #5C1A14;
+  max-width: 36rem
+}
+
+.graphe-cadre {
   position: relative;
-  align-self: start;
   aspect-ratio: 547 / 255
 }
 
@@ -85,38 +97,26 @@
   cursor: crosshair
 }
 
-.graphe .cadre,
-.graphe .col {
+/* Cadre et colonnes (par défaut), puis la courbe et le point au survol */
+.graphe svg * {
   fill: none;
-  stroke: #6B1D14;
-  stroke-width: 1;
+  stroke: var(--grille);
   vector-effect: non-scaling-stroke
 }
 
 .graphe .ligne {
-  fill: none;
-  stroke: var(--creme);
+  stroke: var(--courbe);
   stroke-width: 1.5;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke
+  stroke-linejoin: round
 }
 
-.graphe .repere {
-  stroke: var(--creme);
-  stroke-dasharray: 3 3;
-  vector-effect: non-scaling-stroke
-}
-
-.graphe .repere,
 .graphe .point {
+  fill: var(--courbe);
+  stroke: none;
   opacity: 0
 }
 
-.graphe .point {
-  fill: var(--creme)
-}
-
-.graphe .actif {
+.graphe .point.actif {
   opacity: 1
 }
 
@@ -134,116 +134,27 @@
   transform: translate(-50%, -140%)
 }
 
+/* Légendes sous le graphique : ↑ population, → temps, années */
+.graphe-axes {
+  display: grid;
+  gap: .15rem;
+  margin-top: .5rem;
+  font-size: .875rem;
+  font-weight: 500
+}
+
 @media (max-width:68.75rem) {
-  .courbe {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "nom nom" "photo texte" "graphe graphe";
-    column-gap: 1.5rem
+  .courbes {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
   }
 }
 
 @media (max-width:40rem) {
+  .courbes {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
   .courbe {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "nom" "photo" "graphe" "texte";
-    padding: 1rem 1rem 1.75rem
+    padding: 1rem 1rem 1.5rem
   }
 }
-
-/* ===== Ajouts : espèces menacées + bouton « Voir plus » ===== */
-.courbe-texte i {
-  display: block;
-  margin-bottom: .4rem;
-  font-size: .875em
-}
-
-.graphe .repere-fixe {
-  stroke: var(--creme);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke
-}
-
-.graphe .point-fixe {
-  fill: var(--rouge);
-  stroke: var(--creme);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke
-}
-
-.courbe-nom:focus-visible {
-  outline-color: var(--creme)
-}
-
-.evolution .plus {
-  margin-top: 1.5rem;
-  text-align: center
-}
-
-.graphe { aspect-ratio: auto }
-
-.graphe-cadre {
-  position: relative;
-  aspect-ratio: 547 / 255
-}
-
-.graphe { aspect-ratio: auto }
-
-.graphe-cadre {
-  position: relative;
-  aspect-ratio: 547 / 255
-}
-
-.graphe-axes {
-  display: flex;
-  flex-direction: column;
-  gap: .5rem;
-  margin-top: .4rem;
-  font-size: .8125rem;
-  font-weight: 500;
-  text-align: left;
-  justify-content: space-between;
-}
-
-.graphe-y {
-  margin-top: .4rem;
-  margin-bottom: .4rem;
-  font-size: .8125rem;
-  font-weight: 500;
-  text-align: left;
-}
-
-.graphe-y::before {
-  content: "\2191\00a0";
-  content: "\2191\00a0" / ""
-}
-
-/* ===== Page « Toutes les espèces » (especes.html) ===== */
-a.bouton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none
-}
-
-.evolution-page h1 {
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
-  font-weight: 900;
-  line-height: 1.15
-}
-
-.evolution-page .retour { margin-bottom: 1rem }
-
-.evolution-page .retour a {
-  font-size: .875rem;
-  font-weight: 700
-}
-
-.evolution-page #evolution-total {
-  margin-top: .5rem;
-  font-weight: 700
-}
-
-.evolution-page { padding-bottom: 1rem }
-
-/* Le bouton est centré sur toute la largeur, pas sur 60ch */
-.evolution .plus { max-width: none }
