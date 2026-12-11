@@ -437,6 +437,7 @@ dialog.fiche::backdrop {
 .fiche .badge {
   display: inline-block;
   margin-top: .75rem;
+  margin-left: 1rem;
   background: var(--nuit);
   color: var(--creme);
   padding: .4rem 1rem;
