@@ -390,7 +390,7 @@ dialog.fiche {
   margin: auto;
   width: min(94vw, 55rem);
   max-height: 92vh;
-  max-height: 92dvh;
+  max-height: 96dvh;
   overflow: auto;
   border: 6px solid var(--rouge);
   border-radius: 1.6rem;
