@@ -391,7 +391,7 @@ dialog.fiche {
   margin: auto;
   width: min(94vw, 55rem);
   max-height: 92vh;
-  max-height: 92dvh;
+  max-height: 96dvh;
   overflow: auto;
   border: 6px solid var(--rouge);
   border-radius: 1.6rem;
@@ -437,6 +437,7 @@ dialog.fiche::backdrop {
 .fiche .badge {
   display: inline-block;
   margin-top: .75rem;
+  margin-left: 1rem;
   background: var(--nuit);
   color: var(--creme);
   padding: .4rem 1rem;
