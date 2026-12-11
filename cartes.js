@@ -27,6 +27,7 @@ window.addEventListener("load", function(){
         verifie: (l["statut vérifié"] || "").toLowerCase() === "oui",
         photo: l["photo"] || "",
         credit: l["crédit photo"] || "",
+        wikipedia: l["wikipedia"] || "",
         description: l["description"] || "",
         faits: [
           ["Habitat", l["habitat"]],
@@ -52,6 +53,28 @@ window.addEventListener("load", function(){
       img.src = e.photo; img.alt = ""; img.loading = "lazy";
       img.addEventListener("error", () => img.remove()); // lien cassé : on retire l'image
       return img;
+    }
+
+    // Bannière de la fiche : même photo que la vignette, pleine largeur en haut de la popup
+    function banniere(e){
+      if (!e.photo) return null;
+      const fig = el("figure", "banniere");
+      const cadre = el("div", "vignette");
+      const img = image(e);
+      img.loading = "eager";
+      // lien cassé : on retire la bannière et on rend à la croix sa place habituelle
+      img.addEventListener("error", () => { fig.remove(); fiche.classList.remove("avec-photo"); });
+      cadre.append(img);
+      fig.append(cadre);
+      const legende = el("figcaption");
+      if (e.credit) legende.textContent = "Photo : " + e.credit;
+      else {
+        const a = el("a", "", "Wikimedia Commons");
+        a.href = e.photo.replace("Special:FilePath/", "File:").replace(/\?.*$/, "");
+        legende.append("Photo : ", a, " (auteur et licence sur la page du fichier, site externe)");
+      }
+      fig.append(legende);
+      return fig;
     }
 
     for (const e of donnees){
@@ -87,7 +110,8 @@ window.addEventListener("load", function(){
     filtrer();
 
     function ouvrir(e){
-      fiche.className = "fiche" + (MENACE.includes(e.uicn) ? "" : " calme");
+      const bandeau = banniere(e);
+      fiche.className = "fiche" + (MENACE.includes(e.uicn) ? "" : " calme") + (bandeau ? " avec-photo" : "");
       const fermer = el("button", "fermer", "Fermer");
       fermer.type = "button";
       fermer.addEventListener("click", () => fiche.close());
@@ -101,11 +125,12 @@ window.addEventListener("load", function(){
       haut.append(latin(e.latin), el("span", "badge", (UICN[e.uicn] || e.uicn) + " (" + e.uicn + ")"));
       droite.append(haut);
 
-      if (e.photo){
-        const fig = el("figure", "photo-fiche");
-        fig.append(image(e));
-        if (e.credit) fig.append(el("figcaption", "", "Photo : " + e.credit));
-        droite.append(fig);
+      if (e.wikipedia){
+        const lien = el("a", "lien-wiki", "Page Wikipédia de " + e.nom + " (site externe)");
+        lien.href = e.wikipedia;
+        lien.hreflang = "fr";
+        const p = el("p", "wiki"); p.append(lien);
+        droite.append(p);
       }
       if (e.description) droite.append(el("p", "description", e.description));
 
@@ -151,7 +176,7 @@ window.addEventListener("load", function(){
       droite.append(voir);
 
       corps.append(droite);
-      fiche.replaceChildren(fermer, corps);
+      fiche.replaceChildren(...(bandeau ? [fermer, bandeau, corps] : [fermer, corps]));
       fiche.showModal();
     }
   });
