@@ -811,6 +811,35 @@ dialog.fiche::backdrop {
   text-align: center;
 }
 
+.lien-footer {
+  display: flex;
+  justify-content: end;
+}
+
+.mentions-legales {
+  margin-left: 3rem;
+}
+
+.mentions-legales h1 {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1em;
+}
+
+.mentions-legales h2 {
+  margin-left: 2rem;
+  margin-top: 2rem;
+}
+
+.mentions-legales p {
+  margin-left: 5rem;
+}
+
+.mentions-legales ul {
+  margin-left: 8rem;
+}
+
+
 @media (max-width:48rem) {
   .carte-mise {
     grid-template-columns: 1fr;
