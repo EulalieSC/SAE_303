@@ -142,17 +142,17 @@ h1 {
   font-size: clamp(2.25rem, 11vw, 4.75rem);
   font-weight: 900;
   letter-spacing: -.02em;
-  line-height: 1.05; 
+  line-height: 1.05;
   margin-top: 2rem;
 }
 
-h2 strong{
+h2 strong {
   color: #EA3A0B;
   background-color: #2C0C02;
   padding-inline: 10px;
 }
 
-.contexte{
+.contexte {
   max-width: 1000ch;
   font-size: larger;
 }
@@ -363,7 +363,8 @@ input[type=search] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #d9d9d9; /* images à fond transparent : pas de croix qui transparaît */
+  background: #d9d9d9;
+  /* images à fond transparent : pas de croix qui transparaît */
 }
 
 summary {
@@ -555,32 +556,116 @@ dialog.fiche::backdrop {
   max-width: 60ch;
 }
 
-@media (max-width:30rem) {
+/* Bouton burger : masqué par défaut, affiché sur petit écran quand JS est actif */
+.burger {
+  display: none;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 .25rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.burger-traits,
+.burger-traits::before,
+.burger-traits::after {
+  display: block;
+  width: 1.375rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform .2s, background .2s;
+}
+
+.burger-traits {
+  position: relative;
+}
+
+.burger-traits::before,
+.burger-traits::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.burger-traits::before {
+  top: -.4rem;
+}
+
+.burger-traits::after {
+  top: .4rem;
+}
+
+.barre.ouvert .burger-traits {
+  background: transparent;
+}
+
+.barre.ouvert .burger-traits::before {
+  transform: translateY(.4rem) rotate(45deg);
+}
+
+.barre.ouvert .burger-traits::after {
+  transform: translateY(-.4rem) rotate(-45deg);
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (max-width:42rem) {
   .barre {
-    justify-content: center;
-    padding: .25rem .75rem;
+    padding: .25rem 1rem;
   }
 
-  .barre ul {
+  .barre.js-nav .burger {
+    display: inline-flex;
+  }
+
+  .barre.js-nav ul {
+    display: none;
+  }
+
+  .barre.js-nav.ouvert ul {
+    display: flex;
+    flex-direction: column;
+    flex-basis: 100%;
+    gap: 0;
+    max-height: calc(100svh - 6rem);
+    overflow-y: auto;
+    padding-bottom: .5rem;
+  }
+
+  .barre.js-nav ul a {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .barre:not(.js-nav) {
+    justify-content: center;
+  }
+
+  .barre:not(.js-nav) ul {
     justify-content: center;
     gap: 0 .75rem;
   }
 }
 
-@media (max-width:22.5rem) {
-  .barre ul {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    column-gap: 2rem;
-  }
-
-  .barre li {
-    text-align: center;
-  }
-}
-
 @media (prefers-reduced-motion:reduce) {
   html {
+
+    .burger-traits,
+    .burger-traits::before,
+    .burger-traits::after {
+      transition: none;
+    }
+
     scroll-behavior: auto;
   }
 
@@ -784,8 +869,13 @@ dialog.fiche::backdrop {
 }
 
 @keyframes apparition {
-  from { opacity: 0 }
-  to { opacity: .62 }
+  from {
+    opacity: 0
+  }
+
+  to {
+    opacity: .62
+  }
 }
 
 .carte-nom {
